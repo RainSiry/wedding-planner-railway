@@ -27,7 +27,7 @@ if ($action === 'create') {
     $priority = valid($_POST['priority']??'', $pris) ? $_POST['priority'] : 'medium';
     $status   = valid($_POST['status']??'',   $stats)? $_POST['status']   : 'not_started';
     $notes    = trim($_POST['notes'] ?? '');
-    if (!$title || !valid($category, $cats)) { redirectTo('tasks.php?error=1'); }
+    if (!$title || !valid($category, $cats) || ($due_date && $due_date < date('Y-m-d'))) { redirectTo('tasks.php?error=1'); }
     $pdo->prepare("INSERT INTO tasks (event_id,title,category,due_date,priority,status,notes) VALUES (?,?,?,?,?,?,?)")
         ->execute([$eid, $title, $category, $due_date, $priority, $status, $notes]);
     redirectTo('tasks.php?ok=add');
@@ -40,7 +40,7 @@ if ($action === 'update') {
     $priority = valid($_POST['priority']??'', $pris) ? $_POST['priority'] : 'medium';
     $status   = valid($_POST['status']??'',   $stats)? $_POST['status']   : 'not_started';
     $notes    = trim($_POST['notes'] ?? '');
-    if (!$tid || !$title || !ownTask($pdo,$tid,$eid)) { redirectTo('tasks.php'); }
+    if (!$tid || !$title || !valid($category, $cats) || ($due_date && $due_date < date('Y-m-d')) || !ownTask($pdo,$tid,$eid)) { redirectTo('tasks.php?error=1'); }
     $pdo->prepare("UPDATE tasks SET title=?,category=?,due_date=?,priority=?,status=?,notes=? WHERE id=?")
         ->execute([$title, $category, $due_date, $priority, $status, $notes, $tid]);
     redirectTo('tasks.php?ok=updated');

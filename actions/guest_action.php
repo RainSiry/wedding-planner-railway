@@ -18,6 +18,7 @@ function valid(string $v, array $a): bool { return in_array($v,$a,true); }
 $sides = ['bride','groom','mutual'];
 $cats  = ['family','friends','colleagues','other'];
 $rsvps = ['pending','invited','confirmed','declined'];
+$createRsvps = ['pending','invited','confirmed'];
 
 if ($action === 'create') {
     $name     = trim($_POST['full_name']     ?? '');
@@ -25,7 +26,7 @@ if ($action === 'create') {
     $phone    = trim($_POST['phone']         ?? '');
     $side     = valid($_POST['side']??'',    $sides) ? $_POST['side']     : 'mutual';
     $cat      = valid($_POST['category']??'',$cats)  ? $_POST['category'] : 'friends';
-    $rsvp     = valid($_POST['rsvp_status']??'',$rsvps) ? $_POST['rsvp_status'] : 'pending';
+    $rsvp     = valid($_POST['rsvp_status']??'',$createRsvps) ? $_POST['rsvp_status'] : 'pending';
     $diet     = trim($_POST['dietary_notes'] ?? '');
     $transfer = isset($_POST['needs_transfer']) ? 1 : 0;
     $table    = (int)($_POST['table_number'] ?? 0) ?: null;

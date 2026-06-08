@@ -22,6 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Пароли не совпадают.';
     } elseif (strlen($password) < 6) {
         $error = 'Пароль должен быть не менее 6 символов.';
+    } elseif ($ev_date < date('Y-m-d')) {
+        $error = 'Дата мероприятия не может быть раньше сегодняшней.';
     } else {
         try {
             $pdo  = getDb();
@@ -89,7 +91,7 @@ function h($s){ return htmlspecialchars($s, ENT_QUOTES,'UTF-8'); }
     <div class="form-row col2">
       <div class="form-group">
         <label>Дата свадьбы <span>*</span></label>
-        <input class="form-control" name="ev_date" type="date" value="<?= h($_POST['ev_date']??'') ?>" required>
+        <input class="form-control" name="ev_date" type="date" value="<?= h($_POST['ev_date']??'') ?>" min="<?= date('Y-m-d') ?>" required>
       </div>
       <div class="form-group">
         <label>Бюджет (₽)</label>

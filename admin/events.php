@@ -23,11 +23,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $venue  = trim($_POST['venue'] ?? '');
         $budget = max(0,(float)($_POST['total_budget'] ?? 0));
         $status = $_POST['status'] ?? 'planning';
-        if ($title && $date) {
+        if (!in_array($status, ['planning','confirmed','completed'], true)) { $status = 'planning'; }
+        if ($title && $date && $date >= date('Y-m-d')) {
             $pdo->prepare("UPDATE events SET title=?,event_date=?,venue=?,total_budget=?,status=? WHERE id=?")
                 ->execute([$title,$date,$venue,$budget,$status,$eid]);
             $flash = "Мероприятие обновлено.";
-        } else { $error = 'Заполните название и дату.'; }
+        } else { $error = $date && $date < date('Y-m-d') ? 'Дата мероприятия не может быть раньше сегодняшней.' : 'Заполните название и дату.'; }
     }
     if (!$error) { redirectTo('admin/events.php?ok=' . urlencode($flash)); }
 }
@@ -126,7 +127,7 @@ adminPageHeader('Мероприятия', 'events');
       <div class="modal-body">
         <div class="form-group"><label>Название <span>*</span></label><input class="form-control" name="title" id="ee_title" required></div>
         <div class="form-row col2">
-          <div class="form-group"><label>Дата <span>*</span></label><input class="form-control" name="event_date" id="ee_date" type="date" required></div>
+          <div class="form-group"><label>Дата <span>*</span></label><input class="form-control" name="event_date" id="ee_date" type="date" min="<?= date('Y-m-d') ?>" required></div>
           <div class="form-group"><label>Статус</label>
             <select class="form-control" name="status" id="ee_status">
               <option value="planning">Планирование</option>

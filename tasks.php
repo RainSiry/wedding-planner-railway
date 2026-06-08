@@ -141,7 +141,7 @@ pageHeader('Задачи', 'tasks');
               <?php foreach ($catRu as $k=>$v): ?><option value="<?= $k ?>"><?= $v ?></option><?php endforeach; ?>
             </select>
           </div>
-          <div class="form-group"><label>Срок выполнения</label><input class="form-control" name="due_date" type="date"></div>
+          <div class="form-group"><label>Срок выполнения</label><input class="form-control" name="due_date" type="date" min="<?= date('Y-m-d') ?>"></div>
         </div>
         <div class="form-row col2">
           <div class="form-group"><label>Приоритет</label>
@@ -177,7 +177,7 @@ pageHeader('Задачи', 'tasks');
               <?php foreach ($catRu as $k=>$v): ?><option value="<?= $k ?>"><?= $v ?></option><?php endforeach; ?>
             </select>
           </div>
-          <div class="form-group"><label>Срок</label><input class="form-control" name="due_date" id="edit_due_date" type="date"></div>
+          <div class="form-group"><label>Срок</label><input class="form-control" name="due_date" id="edit_due_date" type="date" min="<?= date('Y-m-d') ?>"></div>
         </div>
         <div class="form-row col2">
           <div class="form-group"><label>Приоритет</label>

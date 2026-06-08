@@ -20,7 +20,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $p1     = trim($_POST['partner1'] ?? '');
         $p2     = trim($_POST['partner2'] ?? '');
         $status = $_POST['status'] ?? 'planning';
+        $allowedStatuses = ['planning','confirmed','completed'];
+        if (!in_array($status, $allowedStatuses, true)) { $status = 'planning'; }
+        if (!$event && $status === 'completed') { $status = 'planning'; }
         if (!$title || !$date) { $error = 'Заполните название и дату.'; }
+        elseif ($date < date('Y-m-d')) { $error = 'Дата мероприятия не может быть раньше сегодняшней.'; }
         else {
             if ($event) {
                 $s = $pdo->prepare("UPDATE events SET title=?,event_date=?,venue=?,total_budget=?,partner1=?,partner2=?,status=? WHERE id=? AND user_id=?");
@@ -78,12 +82,14 @@ pageHeader('Настройки', 'settings');
         <div class="form-group"><label>Имя партнёра 2</label><input class="form-control" name="partner2" value="<?= h($event['partner2']??'') ?>"></div>
       </div>
       <div class="form-row col2">
-        <div class="form-group"><label>Дата свадьбы <span>*</span></label><input class="form-control" name="event_date" type="date" value="<?= h($event['event_date']??'') ?>" required></div>
+        <div class="form-group"><label>Дата свадьбы <span>*</span></label><input class="form-control" name="event_date" type="date" value="<?= h($event['event_date']??'') ?>" min="<?= date('Y-m-d') ?>" required></div>
         <div class="form-group"><label>Статус</label>
-          <select class="form-control" name="status">
+          <select class="form-control" name="status" required>
             <option value="planning" <?= ($event['status']??'')==='planning'?'selected':'' ?>>Планирование</option>
             <option value="confirmed" <?= ($event['status']??'')==='confirmed'?'selected':'' ?>>Подтверждено</option>
-            <option value="completed" <?= ($event['status']??'')==='completed'?'selected':'' ?>>Завершено</option>
+            <?php if ($event): ?>
+              <option value="completed" <?= ($event['status']??'')==='completed'?'selected':'' ?>>Завершено</option>
+            <?php endif; ?>
           </select>
         </div>
       </div>

@@ -30,7 +30,7 @@ if ($action === 'create') {
     $deposit = max(0,(float)($_POST['deposit_paid']    ?? 0));
     $status  = valid($_POST['status']??'',$statuses) ? $_POST['status'] : 'considering';
     $notes   = trim($_POST['notes']         ?? '');
-    if (!$name) { redirectTo('vendors.php?error=1'); }
+    if (!$name || !$contact || !$phone || !$email || !filter_var($email, FILTER_VALIDATE_EMAIL) || $amount <= 0) { redirectTo('vendors.php?error=1'); }
     $pdo->prepare("INSERT INTO vendors (event_id,company_name,category,contact_name,phone,email,website,contract_amount,deposit_paid,status,notes) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
         ->execute([$eid,$name,$cat,$contact,$phone,$email,$website,$amount,$deposit,$status,$notes]);
     redirectTo('vendors.php?ok=1');
@@ -47,7 +47,7 @@ if ($action === 'update') {
     $deposit = max(0,(float)($_POST['deposit_paid']    ?? 0));
     $status  = valid($_POST['status']??'',$statuses) ? $_POST['status'] : 'considering';
     $notes   = trim($_POST['notes']         ?? '');
-    if (!$vid || !$name || !ownVendor($pdo,$vid,$eid)) { redirectTo('vendors.php'); }
+    if (!$vid || !$name || !$contact || !$phone || !$email || !filter_var($email, FILTER_VALIDATE_EMAIL) || $amount <= 0 || !ownVendor($pdo,$vid,$eid)) { redirectTo('vendors.php?error=1'); }
     $pdo->prepare("UPDATE vendors SET company_name=?,category=?,contact_name=?,phone=?,email=?,website=?,contract_amount=?,deposit_paid=?,status=?,notes=? WHERE id=?")
         ->execute([$name,$cat,$contact,$phone,$email,$website,$amount,$deposit,$status,$notes,$vid]);
     redirectTo('vendors.php?ok=1');

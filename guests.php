@@ -23,11 +23,13 @@ $total = array_sum($smap);
 $sideRu = ['bride'=>'Невеста','groom'=>'Жених','mutual'=>'Общий'];
 $catRu  = ['family'=>'Семья','friends'=>'Друзья','colleagues'=>'Коллеги','other'=>'Прочие'];
 $rsvpRu = ['pending'=>'Ожидается','invited'=>'Приглашён','confirmed'=>'Подтвердил','declined'=>'Отказал'];
+$createRsvpRu = ['pending'=>'Ожидается','invited'=>'Приглашён','confirmed'=>'Подтвердил'];
 
 $flash = $_GET['ok'] ?? '';
 pageHeader('Гостевой список', 'guests');
 ?>
 <?php if ($flash): ?><div class="alert alert-success" data-auto>✅ Сохранено</div><?php endif; ?>
+<?php if (isset($_GET['error'])): ?><div class="alert alert-error">⚠️ Проверьте корректность заполнения формы.</div><?php endif; ?>
 
 <div class="stat-grid" style="grid-template-columns:repeat(5,1fr)">
   <div class="stat-card rose"><div class="stat-label">Всего гостей</div><div class="stat-value"><?= $total ?></div></div>
@@ -123,7 +125,7 @@ pageHeader('Гостевой список', 'guests');
         <div class="form-row col2">
           <div class="form-group"><label>RSVP статус</label>
             <select class="form-control" name="rsvp_status">
-              <?php foreach ($rsvpRu as $k=>$v): ?><option value="<?= $k ?>"><?= $v ?></option><?php endforeach; ?>
+              <?php foreach ($createRsvpRu as $k=>$v): ?><option value="<?= $k ?>"><?= $v ?></option><?php endforeach; ?>
             </select>
           </div>
           <div class="form-group"><label>Номер стола</label><input class="form-control" name="table_number" type="number" min="1"></div>

@@ -26,6 +26,7 @@ $flash = $_GET['ok'] ?? '';
 pageHeader('Подрядчики', 'vendors');
 ?>
 <?php if ($flash): ?><div class="alert alert-success" data-auto>✅ Сохранено</div><?php endif; ?>
+<?php if (isset($_GET['error'])): ?><div class="alert alert-error">⚠️ Заполните обязательные поля корректно.</div><?php endif; ?>
 
 <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
   <div class="stat-card rose"><div class="stat-label">Всего подрядчиков</div><div class="stat-value"><?= count($vendors) ?></div></div>
@@ -103,19 +104,19 @@ pageHeader('Подрядчики', 'vendors');
           </div>
         </div>
         <div class="form-row col2">
-          <div class="form-group"><label>Контактное лицо</label><input class="form-control" name="contact_name"></div>
-          <div class="form-group"><label>Телефон</label><input class="form-control" name="phone" type="tel"></div>
+          <div class="form-group"><label>Контактное лицо <span>*</span></label><input class="form-control" name="contact_name" required></div>
+          <div class="form-group"><label>Телефон <span>*</span></label><input class="form-control" name="phone" type="tel" required></div>
         </div>
         <div class="form-row col2">
-          <div class="form-group"><label>E-mail</label><input class="form-control" name="email" type="email"></div>
+          <div class="form-group"><label>E-mail <span>*</span></label><input class="form-control" name="email" type="email" required></div>
           <div class="form-group"><label>Сайт</label><input class="form-control" name="website" type="url" placeholder="https://"></div>
         </div>
         <div class="form-row col2">
-          <div class="form-group"><label>Сумма договора</label><input class="form-control" name="contract_amount" type="number" min="0" step="100" value="0"></div>
+          <div class="form-group"><label>Сумма договора <span>*</span></label><input class="form-control" name="contract_amount" type="number" min="1" step="100" required></div>
           <div class="form-group"><label>Депозит уплачен</label><input class="form-control" name="deposit_paid" type="number" min="0" step="100" value="0"></div>
         </div>
-        <div class="form-group"><label>Статус</label>
-          <select class="form-control" name="status">
+        <div class="form-group"><label>Статус <span>*</span></label>
+          <select class="form-control" name="status" required>
             <?php foreach ($stRu as $k=>$v): ?><option value="<?= $k ?>"><?= $v ?></option><?php endforeach; ?>
           </select>
         </div>
@@ -136,21 +137,21 @@ pageHeader('Подрядчики', 'vendors');
       <div class="modal-body">
         <div class="form-row col2">
           <div class="form-group"><label>Компания <span>*</span></label><input class="form-control" name="company_name" id="ev_name" required></div>
-          <div class="form-group"><label>Категория</label><select class="form-control" name="category" id="ev_cat"><?php foreach($catRu as $k=>$v): ?><option value="<?=$k?>"><?=$v?></option><?php endforeach;?></select></div>
+          <div class="form-group"><label>Категория <span>*</span></label><select class="form-control" name="category" id="ev_cat" required><?php foreach($catRu as $k=>$v): ?><option value="<?=$k?>"><?=$v?></option><?php endforeach;?></select></div>
         </div>
         <div class="form-row col2">
-          <div class="form-group"><label>Контакт</label><input class="form-control" name="contact_name" id="ev_contact"></div>
-          <div class="form-group"><label>Телефон</label><input class="form-control" name="phone" id="ev_phone" type="tel"></div>
+          <div class="form-group"><label>Контакт <span>*</span></label><input class="form-control" name="contact_name" id="ev_contact" required></div>
+          <div class="form-group"><label>Телефон <span>*</span></label><input class="form-control" name="phone" id="ev_phone" type="tel" required></div>
         </div>
         <div class="form-row col2">
-          <div class="form-group"><label>E-mail</label><input class="form-control" name="email" id="ev_email" type="email"></div>
+          <div class="form-group"><label>E-mail <span>*</span></label><input class="form-control" name="email" id="ev_email" type="email" required></div>
           <div class="form-group"><label>Сайт</label><input class="form-control" name="website" id="ev_web" type="url"></div>
         </div>
         <div class="form-row col2">
-          <div class="form-group"><label>Сумма договора</label><input class="form-control" name="contract_amount" id="ev_amount" type="number" min="0" step="100"></div>
+          <div class="form-group"><label>Сумма договора <span>*</span></label><input class="form-control" name="contract_amount" id="ev_amount" type="number" min="1" step="100" required></div>
           <div class="form-group"><label>Депозит</label><input class="form-control" name="deposit_paid" id="ev_deposit" type="number" min="0" step="100"></div>
         </div>
-        <div class="form-group"><label>Статус</label><select class="form-control" name="status" id="ev_status"><?php foreach($stRu as $k=>$v): ?><option value="<?=$k?>"><?=$v?></option><?php endforeach;?></select></div>
+        <div class="form-group"><label>Статус <span>*</span></label><select class="form-control" name="status" id="ev_status" required><?php foreach($stRu as $k=>$v): ?><option value="<?=$k?>"><?=$v?></option><?php endforeach;?></select></div>
         <div class="form-group"><label>Заметки</label><textarea class="form-control" name="notes" id="ev_notes"></textarea></div>
       </div>
       <div class="modal-footer"><button class="btn btn-outline" type="button" onclick="closeModal('editVendor')">Отмена</button><button class="btn btn-primary" type="submit">Сохранить</button></div>
